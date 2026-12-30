@@ -63,3 +63,13 @@ phone-bridge stop
 - Compatibilité des versions Ubuntu, BlueZ, PipeWire, WirePlumber et `pactl -f json`.
 
 Aucun résultat matériel de double SCO n'est revendiqué par les tests mock.
+
+## Résultat de la validation locale du MVP
+
+- `python3 -m unittest discover -s tests -v` : 15 tests réussis.
+- `./phone-bridge --help` et `./phone-bridge --version` : OK.
+- Cycle mock `start`, `status`, `toggle`, `stop`, `profiles`, `probe` et `doctor` : OK, y compris avec un `PATH` vide dans les tests d'intégration.
+- Cycle réel `start`, `status` et `stop` avec des outils simulés en mémoire : OK ; ce n'est pas une validation matérielle.
+- `update` avec deux clones Git locaux et un remote de fixture : OK, configuration et état conservés octet par octet.
+
+Ces résultats ne valident ni le double SCO, ni un appel réel, ni une version précise d'Ubuntu.
