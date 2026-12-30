@@ -1,0 +1,15 @@
+[build-system]
+requires = ["setuptools>=68"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "phone-bridge"
+version = "0.3.6"
+description = "Pont appel Bluetooth téléphone ↔ Linux ↔ endpoint audio PipeWire"
+requires-python = ">=3.11"
+
+[project.scripts]
+phone-bridge = "phone_bridge.cli:main"
+
+[tool.setuptools.packages.find]
+where = ["src"]

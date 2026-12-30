@@ -1,0 +1,31 @@
+# Mode 1 : téléphone Bluetooth + casque Bluetooth (double SCO à valider sur le contrôleur)
+[profiles.mobile-shokz]
+latency_msec = 80
+restore_defaults = true
+set_audio_defaults = true
+
+[profiles.mobile-shokz.phone]
+type = "bluetooth"
+device = "AA:BB:CC:DD:EE:FF"
+controller = "auto"
+
+[profiles.mobile-shokz.audio]
+type = "bluetooth"
+device = "02:00:00:00:00:02"
+controller = "auto"
+
+# Mode 2 : téléphone Bluetooth + endpoint PipeWire (USB/filaire), un seul SCO
+[profiles.mobile-jabra-usb]
+latency_msec = 60
+restore_defaults = true
+set_audio_defaults = true
+
+[profiles.mobile-jabra-usb.phone]
+type = "bluetooth"
+device = "AA:BB:CC:DD:EE:FF"
+controller = "auto"
+
+[profiles.mobile-jabra-usb.audio]
+type = "pipewire"
+input = "alsa_input.usb-EXEMPLE_Jabra-00.mono-fallback"
+output = "alsa_output.usb-EXEMPLE_Jabra-00.analog-stereo"

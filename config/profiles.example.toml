@@ -1,0 +1,36 @@
+# Exemple fictif : copier ce fichier vers ${XDG_CONFIG_HOME:-~/.config}/phone-bridge/profiles.toml
+# Les adresses 02:00:... sont des adresses locales fictives, pas du matériel réel.
+
+[profiles.demo]
+latency_msec = 80
+connect_timeout_seconds = 20
+restore_defaults = true
+disconnect_on_stop = false
+prefer_wideband = true
+set_audio_defaults = true
+
+[profiles.demo.phone]
+device = "02:00:00:00:00:01"
+controller = "auto"
+
+[profiles.demo.audio]
+type = "bluetooth"
+device = "02:00:00:00:00:02"
+controller = "auto"
+
+[profiles."usb-exemple"]
+latency_msec = 60
+connect_timeout_seconds = 20
+restore_defaults = true
+disconnect_on_stop = false
+prefer_wideband = true
+set_audio_defaults = true
+
+[profiles."usb-exemple".phone]
+device = "02:00:00:00:00:03"
+controller = "auto"
+
+[profiles."usb-exemple".audio]
+type = "pipewire"
+input = "alsa_input.usb-EXEMPLE_00.mono-fallback"
+output = "alsa_output.usb-EXEMPLE_00.analog-stereo"
