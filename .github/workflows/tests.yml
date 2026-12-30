@@ -1,0 +1,43 @@
+name: tests
+
+on:
+  pull_request:
+  push:
+    branches:
+      - main
+      - "vibe/**"
+
+permissions:
+  contents: read
+
+jobs:
+  test:
+    runs-on: ubuntu-latest
+    strategy:
+      fail-fast: false
+      matrix:
+        python-version:
+          - "3.11"
+          - "3.12"
+    steps:
+      - name: Checkout
+        uses: actions/checkout@v4
+      - name: Setup Python
+        uses: actions/setup-python@v5
+        with:
+          python-version: ${{ matrix.python-version }}
+      - name: Unit and integration tests
+        run: python -m unittest discover -s tests -v
+      - name: CLI help
+        run: ./phone-bridge --help
+      - name: Mock demonstration
+        env:
+          XDG_CONFIG_HOME: ${{ runner.temp }}/phone-bridge-config
+          XDG_DATA_HOME: ${{ runner.temp }}/phone-bridge-data
+          XDG_STATE_HOME: ${{ runner.temp }}/phone-bridge-state
+          PHONE_BRIDGE_STATE_DIR: ${{ runner.temp }}/phone-bridge-runtime
+        run: |
+          ./phone-bridge --backend mock start demo
+          ./phone-bridge --backend mock status
+          ./phone-bridge --backend mock toggle demo
+          ./phone-bridge --backend mock stop
